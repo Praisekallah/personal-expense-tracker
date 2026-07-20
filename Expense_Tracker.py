@@ -12,11 +12,11 @@ from PyQt6.QtWidgets import (
     QHeaderView, QDialog, QFormLayout, QDialogButtonBox, QCheckBox, QSpacerItem, QSizePolicy
 )
 
-# Matplotlib embedded canvas
+
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 
-# Try pandas (optional for Excel export)
+
 try:
     import pandas as pd
     HAS_PANDAS = True
@@ -289,23 +289,23 @@ class ExpenseTracker(QWidget):
         self.theme_toggle.stateChanged.connect(self._apply_theme)
 
     def _apply_theme(self):
-        # This method will be overridden by main() to call app.setStyleSheet
+
         pass
 
-    # ------------- Data helpers -------------
+
     def _load_categories(self):
-        # Seed some common categories (only if new)
+
         defaults = ["Food", "Transport", "Bills", "Shopping", "Entertainment", "Health", "Education", "Other"]
         for c in defaults[::-1]:
             if self.category_input.findText(c, Qt.MatchFlag.MatchFixedString) == -1:
                 self.category_input.insertItem(0, c)
-        # Mirror to filter dropdown (unique set with "All" at top)
+
         self.filter_category.clear()
         self.filter_category.addItem("All")
         for c in sorted(defaults):
             self.filter_category.addItem(c)
 
-        # Also append any categories already in DB for this user
+
         conn = sqlite3.connect(DB_NAME)
         cur = conn.cursor()
         cur.execute("SELECT DISTINCT category FROM expenses WHERE user_id = ?", (self.user_id,))
@@ -375,7 +375,7 @@ class ExpenseTracker(QWidget):
         conn.commit()
         conn.close()
 
-        # Ensure category lists are aware of the new category
+
         if self.filter_category.findText(category) == -1:
             self.filter_category.addItem(category)
         if self.category_input.findText(category) == -1:
